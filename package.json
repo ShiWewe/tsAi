@@ -1,0 +1,26 @@
+{
+  "name": "ts-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=src --import=tsx src/index.ts",
+    "whistle:start": "w2 start -S ts-ai -H 127.0.0.1 -p 8899 -M capture,safe",
+    "whistle:stop": "w2 stop -S ts-ai",
+    "predev:whistle": "npm run whistle:start",
+    "dev:whistle": "node --watch-path=src --import=./scripts/whistle.mjs --import=tsx src/index.ts",
+    "build": "tsc",
+    "test": "node --import=tsx --test tests/calculator.test.ts",
+    "start": "tsx src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "undici": "^7.30.5",
+    "whistle": "^2.10.15"
+  },
+  "dependencies": {
+    "openai": "^7.71.0"
+  }
+}
